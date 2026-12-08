@@ -378,8 +378,8 @@ img { max-width: 100%; display: block; }
 .polaroid {
   right: 4%;
   top: -3.2rem;
-  width: 150px;
-  padding: 8px 8px 26px;
+  width: 145px;
+  padding: 7px 7px 24px;
   background: var(--paper-light);
   box-shadow: 0 10px 18px -8px rgba(44, 36, 32, 0.45);
   rotate: 6deg;
@@ -390,6 +390,15 @@ img { max-width: 100%; display: block; }
   text-align: center;
   font-family: var(--script);
   font-size: 1.05rem;
+}
+.polaroid .wafer {
+  position: absolute;
+  left: -62px;
+  bottom: 24px;
+  width: 104px;
+  height: auto;
+  rotate: -10deg;
+  filter: drop-shadow(0 8px 8px rgba(44, 36, 32, 0.35));
 }
 .binder-clip {
   position: absolute;
@@ -1281,6 +1290,34 @@ html.js-reveal .reveal.is-revealed { opacity: 1; transform: none; }
           <span class="binder-clip"></span>
           <img src="images/snapshot.jpg" alt="" onerror="handleImgError(this, 'SNAPSHOT', '#e3d6c2')">
           <figcaption>in the cleanroom</figcaption>
+          <!-- 4" silicon wafer held in tweezers, drawn in the site's line-art style -->
+          <svg class="wafer" viewBox="0 0 140 130" aria-hidden="true">
+            <defs>
+              <linearGradient id="wafer-sheen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#cfd3da"/>
+                <stop offset="0.35" stop-color="#9aa3b4"/>
+                <stop offset="0.55" stop-color="#b9a7c4"/>
+                <stop offset="0.75" stop-color="#8f9bb0"/>
+                <stop offset="1" stop-color="#d6d8dc"/>
+              </linearGradient>
+              <clipPath id="wafer-clip"><path d="M24 76 A40 40 0 1 1 72 76 Z" transform="rotate(-20 48 48)"/></clipPath>
+            </defs>
+            <g transform="rotate(-20 48 48)">
+              <path d="M24 76 A40 40 0 1 1 72 76 Z" fill="url(#wafer-sheen)" stroke="#2c2420" stroke-width="1.6" stroke-linejoin="round"/>
+            </g>
+            <g clip-path="url(#wafer-clip)" stroke="#2c2420" stroke-width="0.5" opacity="0.45">
+              <path d="M0 18H100M0 30H100M0 42H100M0 54H100M0 66H100M0 78H100M18 0V100M30 0V100M42 0V100M54 0V100M66 0V100M78 0V100"/>
+            </g>
+            <path d="M26 26 Q40 16 56 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <!-- tweezers gripping the lower-right edge -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M79 76 Q100 100 137 121" stroke="#2c2420" stroke-width="5"/>
+              <path d="M81 72 Q114 86 137 121" stroke="#2c2420" stroke-width="5"/>
+              <path d="M79 76 Q100 100 137 121" stroke="#e9e3d8" stroke-width="2.4"/>
+              <path d="M81 72 Q114 86 137 121" stroke="#e9e3d8" stroke-width="2.4"/>
+              <path d="M99 94l3-3M103 97l3-3M107 100l3-3M108 83l-2 4M112 85l-2 4M116 88l-2 4" stroke="#2c2420" stroke-width="0.9" opacity="0.55"/>
+            </g>
+          </svg>
         </figure>
         <svg class="deco butterfly" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
           <path d="M50 22v40M50 26C36 4 8 6 10 24c2 14 24 18 40 10M50 26C64 4 92 6 90 24c-2 14-24 18-40 10M50 38C34 40 18 52 26 64c8 10 20 0 24-14M50 38c16 2 32 14 24 26-8 10-20 0-24-14M46 16l-6-10M54 16l6-10"/>
